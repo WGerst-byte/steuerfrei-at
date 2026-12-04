@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de" data-theme="light" data-font-size="100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b3b5c" />
+    <meta
+      name="description"
+      content="Barrierefreier Steuer-Ratgeber, Ersparnis-Rechner und Beleg-Tracker für Menschen mit Behinderung in Österreich. 100 % lokal, offline nutzbar, in 7 Sprachen."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SteuerFrei" />
+    <meta name="application-name" content="SteuerFrei" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <title>SteuerFrei – Steuer-Ratgeber für Menschen mit Behinderung in Österreich</title>
+    <script>
+      // Verhindert ein Aufblitzen des falschen Farbschemas. Es werden nur
+      // Darstellungs-Einstellungen gelesen, keine Finanzdaten.
+      (function () {
+        try {
+          var raw = localStorage.getItem('steuerfrei-at-settings-v1');
+          var s = raw ? JSON.parse(raw) : {};
+          var theme = s.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var font = s.fontSize || '100';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute('data-font-size', font);
+          if (s.language) document.documentElement.lang = s.language;
+        } catch (e) {
+          /* Darstellung bleibt beim Standard. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width: 60rem; margin: 2rem auto; padding: 2rem; font-family: system-ui, sans-serif">
+        <h1>SteuerFrei</h1>
+        <p>
+          Diese App benötigt JavaScript, damit Ihre Daten ausschließlich lokal im Browser bleiben. Bitte aktivieren
+          Sie JavaScript. Ihre Daten werden nicht an einen Server übertragen.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
